@@ -1,0 +1,7 @@
+fn badinv(n: i64) -> i64 requires { n >= 0 } {
+    let i: i64 = 0;
+    while (i < n) invariant { i >= 0 } invariant { i <= n } {
+        i = i + 2;
+    }
+    i
+}

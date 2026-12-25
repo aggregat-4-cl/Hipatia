@@ -1,0 +1,1 @@
+fn deref_bad(p: *const i64) -> i64 { *p }

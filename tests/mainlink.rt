@@ -1,0 +1,8 @@
+extern "C" {
+    fn holle_liquid_cache_version() -> u32;
+}
+fn main() -> i32 {
+    let v: u32 = holle_liquid_cache_version();
+    if (v == 0) { return 1; }
+    0
+}

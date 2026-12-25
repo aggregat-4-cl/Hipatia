@@ -1,0 +1,52 @@
+struct Point {
+    x: i32,
+    y: i32
+}
+
+struct Mixed {
+    tag: u8,
+    value: u64,
+    tail: u32
+}
+
+extern "C" {
+    fn sum_f32_slice(s: &[f32]) -> f64;
+}
+
+fn slice_sum(s: &[f32]) -> f64
+    requires { s != 0 }
+    requires { len(s) >= 3 }
+{
+    let i: usize = 0;
+    let acc: f64 = 0.0;
+    while (i < 3) invariant { i >= 0 } invariant { i <= 3 } {
+        acc = acc + s[i];
+        i = i + 1;
+    }
+    acc
+}
+
+fn call_slice_sum() -> f64 {
+    let a: [f32; 4] = [1.25, 2.25, 3.5, 100.0];
+    sum_f32_slice(&a)
+}
+
+fn write_i64(p: *mut i64, v: i64) -> i64
+    requires { p != 0 }
+{
+    *p = v;
+    *p
+}
+
+fn point_sum() -> i32 {
+    let p: Point = Point { x: 10, y: 20 };
+    p.x = 7;
+    p.x + p.y
+}
+
+fn mixed_check(p: *const Mixed) -> u64
+    requires { p != 0 }
+{
+    p.value + p.tag
+}
+

@@ -1,0 +1,7 @@
+extern "C" {
+    fn holle_liquid_cache_version() -> u32;
+}
+fn version() -> u32
+{
+    holle_liquid_cache_version()
+}

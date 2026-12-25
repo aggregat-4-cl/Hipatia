@@ -1,0 +1,7 @@
+fn addf64(a: f64, b: f64) -> f64 { a + b }
+fn mulf32(a: f32, b: f32) -> f32 { a * b }
+fn poly64(x: f64) -> f64 { x * x + 2.0 * x + 1.5 }
+fn mix(a: f64, b: f32) -> f64 { a + b }
+fn negf(x: f32) -> f32 { -x }
+fn gt(a: f64, b: f64) -> i64 { a > b }
+fn f32lit(x: f32) -> f32 { x + 0.5 }

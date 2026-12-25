@@ -1,0 +1,13 @@
+extern "C" {
+    fn sum_ptr(p: *const i64, len: usize) -> i64;
+}
+
+fn ffi_bad_cap(off: usize, len: usize) -> i64
+    requires { off >= 0 }
+    requires { off < 4 }
+    requires { len >= 0 }
+    requires { len <= 4 }
+{
+    let a: [i64; 4] = [1, 2, 3, 4];
+    sum_ptr(&a[off], len)
+}

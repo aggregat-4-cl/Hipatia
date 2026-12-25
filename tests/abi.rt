@@ -1,0 +1,137 @@
+struct Point { x: i32, y: i32 }
+struct Triple { a: i32, b: i32, c: i32 }
+struct Quad { a: i64, b: i64 }
+struct Big { a: i64, b: i64, c: i64 }
+struct F2 { a: f32, b: f32 }
+struct F3 { a: f32, b: f32, c: f32 }
+struct DF { a: f32, b: f64 }
+struct MixedD { a: f64, b: i64 }
+struct MixedE { a: i32, b: i32, c: f64 }
+struct Merged { a: f32, b: i32 }
+struct BigF { a: f64, b: f64, c: f64 }
+struct Inner { p: Point, z: f32, w: f32 }
+struct WithArray { v: [f32; 3] }
+
+extern "C" {
+    fn c_sum8(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64, g: i64, h: i64) -> i64;
+    fn c_sum9f(a: f64, b: f64, c: f64, d: f64, e: f64, f: f64, g: f64, h: f64, i: f64) -> f64;
+    fn c_make_point(x: i32, y: i32) -> Point;
+    fn c_big_sum(b: Big) -> i64;
+    fn c_make_big(a: i64, b: i64, c: i64) -> Big;
+    fn c_mixedd_sum(v: MixedD) -> f64;
+    fn c_mixedd_make(a: f64, b: i64) -> MixedD;
+    fn c_inner_sum(v: Inner) -> f64;
+    fn c_quad2(a: i64, b: i64, q: Quad) -> i64;
+    fn c_take_bigf(b: BigF) -> f64;
+    fn c_make_bigf(a: f64, b: f64, c: f64) -> BigF;
+    fn c_sum_slice(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64, s: &[i64]) -> i64;
+    fn c_void(x: i64);
+    fn c_triple(v: Triple) -> i32;
+    fn c_make_triple(a: i32, b: i32, c: i32) -> Triple;
+    fn c_f3(v: F3) -> f32;
+    fn c_make_f3(a: f32, b: f32, c: f32) -> F3;
+    fn c_df(v: DF) -> f64;
+    fn c_merged(v: Merged) -> i32;
+    fn c_many_mixed(a: i64, b: f64, c: i64, d: f64, e: i64, f: f64, g: i64, h: f64, i: i64, j: f64, k: i64, l: f64, m: i64, n: f64, o: i64, p: f64, q: f64) -> f64;
+}
+
+fn sum8(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64, g: i64, h: i64) -> i64 {
+    a + b + c + d + e + f + g + h * 10
+}
+fn sum9f(a: f64, b: f64, c: f64, d: f64, e: f64, f: f64, g: f64, h: f64, i: f64) -> f64 {
+    a + b + c + d + e + f + g + h + i * 10.0
+}
+fn mix_scalar(a: i64, b: f64, c: i64, d: f64, e: i64, f: f64, g: i64, h: f64, i: i64, j: f64) -> f64 {
+    let si: i64 = a + c + e + g + i;
+    let sf: f64 = b + d + f + h + j;
+    si + sf
+}
+fn many_mixed(a: i64, b: f64, c: i64, d: f64, e: i64, f: f64, g: i64, h: f64, i: i64, j: f64, k: i64, l: f64, m: i64, n: f64, o: i64, p: f64, q: f64) -> f64 {
+    let si: i64 = a + c + e + g + i + k + m + o;
+    let sf: f64 = b + d + f + h + j + l + n + p + q;
+    si + sf
+}
+fn c_many_mixed_call() -> f64 {
+    c_many_mixed(1, 2.0, 3, 4.0, 5, 6.0, 7, 8.0, 9, 10.0, 11, 12.0, 13, 14.0, 15, 16.0, 17.0)
+}
+fn sret_mixed(x: i64, y: f64, b: BigF, a: i64, c: i64, d: i64, e: i64, f: i64) -> BigF {
+    BigF { a: b.a + y, b: b.b + (x + 0.0), c: b.c + (a + c + d + e + f + 0.0) }
+}
+
+fn point_call() -> i32 {
+    let p: Point = c_make_point(4, 9);
+    p.x + p.y
+}
+fn make_point(x: i32, y: i32) -> Point { Point { x: x, y: y } }
+
+fn big_call() -> i64 {
+    let b: Big = c_make_big(10, 20, 30);
+    b.a + b.b * 2 + b.c * 3
+}
+fn make_big(a: i64, b: i64, c: i64) -> Big { Big { a: a, b: b, c: c } }
+
+fn mixedd_call() -> f64 {
+    let v: MixedD = c_mixedd_make(2.5, 7);
+    v.a + v.b
+}
+fn make_mixedd(a: f64, b: i64) -> MixedD { MixedD { a: a, b: b } }
+
+fn inner_call() -> f64 {
+    let i: Inner = Inner { p: c_make_point(3, 5), z: 1.25, w: 2.5 };
+    c_inner_sum(i)
+}
+fn make_inner() -> Inner {
+    Inner { p: Point { x: 1, y: 2 }, z: 0.5, w: 0.25 }
+}
+
+fn quad_call() -> i64 {
+    let q: Quad = Quad { a: 100, b: 200 };
+    c_quad2(3, 4, q)
+}
+fn make_quad(a: i64, b: i64) -> Quad { Quad { a: a, b: b } }
+
+fn bigf_call() -> f64 {
+    let b: BigF = c_make_bigf(1.5, 2.5, 3.5);
+    b.a + b.b + b.c
+}
+fn make_bigf(a: f64, b: f64, c: f64) -> BigF { BigF { a: a, b: b, c: c } }
+
+fn slice_call() -> i64 {
+    let s: [i64; 2] = [11, 22];
+    c_sum_slice(1, 2, 3, 4, 5, 6, &s)
+}
+fn id_slice(s: &[i64]) -> &[i64] { s }
+
+fn triple_call() -> i32 {
+    let t: Triple = c_make_triple(1, 2, 3);
+    c_triple(t)
+}
+fn make_triple(a: i32, b: i32, c: i32) -> Triple { Triple { a: a, b: b, c: c } }
+
+fn f3_call() -> f32 {
+    let v: F3 = c_make_f3(1.0, 2.0, 3.0);
+    c_f3(v)
+}
+fn make_f3(a: f32, b: f32, c: f32) -> F3 { F3 { a: a, b: b, c: c } }
+
+fn df_call() -> f64 {
+    let v: DF = DF { a: 1.5, b: 2.25 };
+    c_df(v)
+}
+fn merged_call() -> i32 {
+    let v: Merged = Merged { a: 3.5, b: 10 };
+    c_merged(v)
+}
+fn array_struct_sum(w: WithArray) -> f32 { w.v[0] + w.v[1] + w.v[2] }
+fn make_array_struct() -> WithArray { WithArray { v: [1.5, 2.5, 3.25] } }
+fn c_call_all() -> i64 {
+    let z: i64 = c_sum8(1, 2, 3, 4, 5, 6, 7, 8);
+    c_void(99);
+    z
+}
+fn c_call_allf() -> f64 {
+    c_sum9f(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0)
+}
+fn c_take_point(p: Point) -> i32 { p.x * 10 + p.y }
+fn c_take_big(b: Big) -> i64 { b.a + b.b * 10 + b.c * 100 }
+fn c_take_mixedd(v: MixedD) -> f64 { v.a + v.b }

@@ -1,0 +1,7 @@
+fn cap_bad(p: *const i64, len: usize, i: usize) -> i64
+    requires { p != 0 }
+    requires { len <= cap(p) }
+    requires { i >= 0 }
+{
+    p[i]
+}

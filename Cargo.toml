@@ -1,0 +1,11 @@
+[package]
+name = "hipatia"
+version = "1.0.0"
+edition = "2021"
+description = "Hipatia Compiler & Theorem Prover - Aggregat 4 (Chile)"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = "symbols"
+panic = "abort"

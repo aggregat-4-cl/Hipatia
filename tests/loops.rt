@@ -1,0 +1,45 @@
+fn sum_to(n: i64) -> i64
+    requires { n >= 0 }
+{
+    let i: i64 = 0;
+    let acc: i64 = 0;
+    while (i < n) invariant { i >= 0 } invariant { i <= n } {
+        acc = acc + i;
+        i = i + 1;
+    }
+    acc
+}
+
+fn sum_arr() -> i64 {
+    let a: [i64; 4] = [10, 20, 30, 40];
+    let i: i64 = 0;
+    let acc: i64 = 0;
+    while (i < 4) invariant { i >= 0 } invariant { i <= 4 } {
+        acc = acc + a[i];
+        i = i + 1;
+    }
+    acc
+}
+
+fn sum_for() -> i64 {
+    let a: [i64; 4] = [1, 2, 3, 4];
+    let acc: i64 = 0;
+    for x in a invariant { true } {
+        acc = acc + x;
+    }
+    acc
+}
+
+fn ptr_sum(p: *const i64, len: usize) -> i64
+    requires { p != 0 }
+    requires { len >= 0 }
+    requires { len <= cap(p) }
+{
+    let i: usize = 0;
+    let acc: i64 = 0;
+    while (i < len) invariant { i >= 0 } invariant { i <= len } {
+        acc = acc + p[i];
+        i = i + 1;
+    }
+    acc
+}

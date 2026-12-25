@@ -1,0 +1,7 @@
+extern "C" {
+    fn sum_ptr(p: *const i64, len: usize) -> i64;
+}
+
+fn ffi_bad_null(p: *const i64, len: usize) -> i64 {
+    sum_ptr(p, len)
+}

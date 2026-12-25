@@ -1,0 +1,75 @@
+struct HolleCpuCaps {
+    tier: u32,
+    nodes_per_cluster: u32,
+    l1d_bytes: u32,
+    l2_bytes: u32,
+    physical_cores: u32,
+    logical_cpus: u32,
+    features: u32,
+    cache_line_bytes: u32
+}
+
+struct HolleModelSpec {
+    hidden_size: u32,
+    intermediate_size: u32,
+    num_layers: u32,
+    num_heads: u32,
+    num_kv_heads: u32,
+    head_dim: u32,
+    vocab_size: u32,
+    max_seq_len: u32,
+    flags: u32,
+    rope_theta: f32,
+    rms_eps: f32
+}
+
+extern "C" {
+    fn holle_liquid_cpu_caps(out: *mut HolleCpuCaps) -> i32;
+    fn holle_liquid_model_weights_floats(spec: *const HolleModelSpec, out: *mut u64) -> i32;
+    fn sum_slice(s: &[f32]) -> f64;
+}
+
+fn cpu_cache_line() -> u32 {
+    let caps: HolleCpuCaps = HolleCpuCaps {
+        tier: 99,
+        nodes_per_cluster: 0,
+        l1d_bytes: 0,
+        l2_bytes: 0,
+        physical_cores: 0,
+        logical_cpus: 0,
+        features: 0,
+        cache_line_bytes: 0
+    };
+    let st: i32 = holle_liquid_cpu_caps(&mut caps);
+    if (st != 0) {
+        return 0;
+    }
+    caps.cache_line_bytes
+}
+
+fn spec_weights() -> u64 {
+    let spec: HolleModelSpec = HolleModelSpec {
+        hidden_size: 4,
+        intermediate_size: 8,
+        num_layers: 1,
+        num_heads: 2,
+        num_kv_heads: 1,
+        head_dim: 2,
+        vocab_size: 16,
+        max_seq_len: 8,
+        flags: 0,
+        rope_theta: 10000.0,
+        rms_eps: 0.000001
+    };
+    let out: u64 = 0;
+    let st: i32 = holle_liquid_model_weights_floats(&spec, &mut out);
+    if (st != 0) {
+        return 0;
+    }
+    out
+}
+
+fn test_slice() -> f64 {
+    let a: [f32; 3] = [1.5, 2.5, 3.0];
+    sum_slice(&a)
+}

@@ -1,0 +1,13 @@
+// Prueba 1: teorema no lineal + equivalencia algebraica
+fn pos2(x: i64)
+    requires { x >= 0 }
+    ensures { x*x - 2*x + 2 > 0 }
+{
+    x
+}
+
+fn equiv(a: i64, b: i64)
+    ensures { (a + b) * (a - b) == a*a - b*b }
+{
+    a - b
+}

@@ -1,0 +1,4 @@
+fn dz(x: usize) -> usize
+{
+    x / x
+}

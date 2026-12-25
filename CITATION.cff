@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Hipatia Compiler & Theorem Prover"
+version: "1.0.0"
+date-released: "2026-12-25"
+authors:
+  - family-names: "Aggregat 4 (Chile)"
+type: software
+repository-code: "https://github.com/aggregat4/hipatia"
+abstract: "A native, autonomous, ultra-light compiler and theorem prover (< 2.5 MB, zero external crates) for the Rattle (.rt) language, with E-Graph saturation, polynomial/Sturm solving, Fourier-Motzkin and affine-interval analysis, fail-closed contract verification with loop invariants and pointer/capacity obligations, structured proof certificates, and direct x86-64 code generation for integers, f32/f64 XMM, structs, pointers and slices, emitting real System V ABI ELF64 relocatable objects."
+keywords:
+  - "compiler"
+  - "E-Graph"
+  - "Sturm"
+  - "Fourier-Motzkin"
+  - "formal verification"
+  - "x86-64"
+  - "f32"
+  - "f64"
+  - "System V ABI"
+  - "FFI"
+  - "Aggregat 4"
+license: Apache-2.0
